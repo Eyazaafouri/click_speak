@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Style général */
+    .kids-game-container {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background-color: #f9f7fe;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    /* Titres */
+    .kids-game-title {
+        color: #ff6b6b;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+    
+    /* Informations de score */
+    .kids-game-info {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .kids-game-info p {
+        margin: 0;
+        font-size: 1.1em;
+        color: #5f6caf;
+        font-weight: bold;
+    }
+    
+    /* Carte de question */
+    .kids-question-card {
+        border-radius: 15px;
+        border: 3px solid #8bd3ff;
+        background-color: #fff;
+        box-shadow: 0 8px 16px rgba(139, 211, 255, 0.2);
+        margin-bottom: 20px;
+    }
+    
+    .kids-question-header {
+        background-color: #8bd3ff;
+        color: white;
+        padding: 15px;
+        border-radius: 12px 12px 0 0;
+        font-weight: bold;
+    }
+    
+    .kids-question-body {
+        padding: 20px;
+    }
+    
+    .kids-question-text {
+        font-size: 1.2em;
+        color: #5f6caf;
+        margin-bottom: 20px;
+    }
+    
+    /* Options de réponse */
+    .kids-option {
+        margin-bottom: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        background-color: #f0f7f4;
+        transition: all 0.3s ease;
+    }
+    
+    .kids-option:hover {
+        background-color: #e1f0ea;
+        transform: translateX(5px);
+    }
+    
+    .kids-option input[type="radio"] {
+        transform: scale(1.3);
+        margin-right: 10px;
+        accent-color: #4ecdc4;
+    }
+    
+    /* Boutons */
+    .kids-submit-btn {
+        background-color: #4ecdc4;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-weight: bold;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .kids-submit-btn:hover {
+        background-color: #ff6b6b;
+        transform: scale(1.05);
+    }
+    
+    .kids-change-btn {
+        background-color: #ffd166;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-weight: bold;
+        color: #333;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .kids-change-btn:hover {
+        background-color: #a6e3ff;
+        transform: scale(1.05);
+    }
+    
+    /* Icônes */
+    .kids-icon {
+        margin-right: 8px;
+        font-size: 1.2em;
+    }
+    
+    /* Animations */
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    
+    .kids-submit-btn:hover .kids-icon {
+        animation: bounce 0.5s ease infinite;
+    }
+</style>
+
+<div class="container mt-4 kids-game-container">
+    <h2 class="kids-game-title">Jeu Facile - {{ language.name }} (Question {{ question_index }}/{{ total_questions }})</h2>
+    
+    <div class="kids-game-info">
+        <p>⭐ Score actuel : {{ session.current_score }}</p>
+        <p>❤️ Tentatives restantes : {{ session.attempts_left }}</p>
+    </div>
+    
+    <div class="card kids-question-card">
+        <div class="kids-question-header">
+            <h5>Question {{ question_index }}</h5>
+        </div>
+        <div class="kids-question-body">
+            <p class="kids-question-text">{{ question.question }}</p>
+            <form method="POST" action="{{ url_for('games.submit_answer', difficulty='easy') }}">
+    <input type="hidden" name="session_id" value="{{ session._id }}">
+    {% for option in question.options %}
+    <div class="form-check kids-option">
+        <input class="form-check-input" type="radio" name="answer" value="{{ option }}" required id="option{{ loop.index }}">
+        <label class="form-check-label" for="option{{ loop.index }}">{{ option }}</label>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn kids-submit-btn mt-3">
+        <i class="fas fa-paper-plane kids-icon"></i>
+        Soumettre
+    </button>
+</form>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('games.select_language') }}" class="btn kids-change-btn mt-3">
+        <i class="fas fa-language kids-icon"></i>
+        Changer de langue
+    </a>
+</div>
+
+<!-- Ajoutez ceci dans votre base.html si ce n'est pas déjà fait -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+{% endblock %}

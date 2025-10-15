@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .hard-game-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f2f5;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .hard-game-title {
+      color: #2c3e50;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+    
+    .hard-game-info {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .hard-game-info p {
+          margin: 0;
+        font-size: 1.1em;
+        color: #3498db;
+        font-weight: 500;
+    }
+    
+    .hard-question-card {
+        border-radius: 12px;
+        border: 2px solid #3498db;
+        background-color: #fff;
+        box-shadow: 0 8px 16px rgba(52, 152, 219, 0.2);
+        margin-bottom: 20px;
+    }
+    
+    .hard-question-header {
+         background-color: #3498db;
+        color: white;
+        padding: 15px;
+        border-radius: 10px 10px 0 0;
+        font-weight: 500;
+    }
+    
+    .hard-question-body {
+        padding: 20px;
+    }
+    
+    .hard-question-text {
+       font-size: 1.2em;
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+    
+    .hard-option {
+       margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 8px;
+        background-color: #ecf0f1;
+        transition: all 0.3s ease;
+    }
+    
+    .hard-option:hover {
+        background-color: #dfe6e9;
+       
+    }
+    
+    .hard-option input[type="radio"] {
+        margin-right: 12px;
+        accent-color: #4cc9f0;
+    }
+    
+    .hard-submit-btn {
+        background-color: #2ecc71;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 25px;
+        font-weight: 500;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .hard-submit-btn:hover {
+        background-color: #3aa8d8;
+        transform: translateY(-2px);
+    }
+    
+    .hard-change-btn {
+        background-color: #7209b7;
+        border: none;
+        border-radius: 6px;
+        padding: 12px 30px;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .hard-change-btn:hover {
+        background-color: #5e08a0;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="container mt-4 hard-game-container">
+    <h2 class="hard-game-title">Défi Expert - {{ language.name }} (Question {{ question_index }}/{{ total_questions }})</h2>
+    
+    <div class="hard-game-info">
+        <p>Score : {{ session.current_score }}</p>
+        <p>Tentatives : {{ session.attempts_left }}</p>
+      
+    </div>
+    
+    <div class="card hard-question-card">
+        <div class="hard-question-header">
+            <h5>Question {{ question_index }}</h5>
+        </div>
+        <div class="hard-question-body">
+            <p class="hard-question-text">{{ question.question }}</p>
+            <form method="POST" action="{{ url_for('games.submit_answer', difficulty='hard') }}">
+                <input type="hidden" name="session_id" value="{{ session._id }}">
+                {% for option in question.options %}
+                <div class="form-check hard-option">
+                    <input class="form-check-input" type="radio" name="answer" value="{{ option }}" required id="option{{ loop.index }}">
+                    <label class="form-check-label" for="option{{ loop.index }}">{{ option }}</label>
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn hard-submit-btn mt-3">
+                    Soumettre la réponse
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('games.select_language') }}" class="btn hard-change-btn mt-3">
+        Changer de langue
+    </a>
+</div>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}

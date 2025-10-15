@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .translation-container {
+        background-color: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(77, 171, 247, 0.2);
+        border: 3px dashed #ff758f;
+        margin-bottom: 40px;
+    }
+    
+    .translation-container h2 {
+        color: #4dabf7;
+        text-align: center;
+        margin-bottom: 30px;
+        font-family: 'Fredoka One', cursive;
+        text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    }
+    
+    .form-group label {
+        font-weight: bold;
+        color: #292F36;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .form-group label i {
+        margin-right: 10px;
+        color: #ff758f;
+    }
+    
+    .form-control {
+        border-radius: 15px;
+        border: 2px solid #4dabf7;
+        padding: 12px 15px;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #ff758f;
+        box-shadow: 0 0 0 0.25rem rgba(255, 117, 143, 0.25);
+    }
+    
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+    
+    .btn {
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-weight: bold;
+        margin: 10px;
+        transition: all 0.3s;
+        font-family: 'Fredoka One', cursive;
+        letter-spacing: 1px;
+    }
+    
+    .btn-primary {
+        background-color: #4dabf7;
+        border-color: #4dabf7;
+    }
+    
+    .btn-primary:hover {
+        background-color: #3a8fd4;
+        border-color: #3a8fd4;
+        transform: translateY(-3px);
+    }
+    
+    .btn-success {
+        background-color: #ff758f;
+        border-color: #ff758f;
+    }
+    
+    .btn-success:hover {
+        background-color: #e6677f;
+        border-color: #e6677f;
+        transform: translateY(-3px);
+    }
+    
+    #translation-result {
+        background-color: #f8f9fa;
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 30px;
+        border-left: 5px solid #4dabf7;
+        font-size: 18px;
+        min-height: 100px;
+    }
+    
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 117, 143, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(255, 117, 143, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 117, 143, 0); }
+    }
+    
+    .recording {
+        animation: pulse 1.5s infinite;
+    }
+    
+    option {
+        padding: 8px 15px;
+    }
+    
+    .text-center {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="translation-container">
+        <h2><i class="fas fa-language"></i> Traducteur Vocal</h2>
+        <form method="POST" id="translation-form">
+            <div class="form-group">
+                <label for="source_lang"><i class="fas fa-flag"></i> Langue source:</label>
+                <select class="form-control" id="source_lang" name="source_lang" required>
+                    <option value="fr">Français 🇫🇷</option>
+                    <option value="en">Anglais 🇬🇧</option>
+                    <option value="es">Espagnol 🇪🇸</option>
+                    <option value="de">Allemand 🇩🇪</option>
+                    <option value="it">Italien 🇮🇹</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="target_lang"><i class="fas fa-flag-checkered"></i> Langue cible:</label>
+                <select class="form-control" id="target_lang" name="target_lang" required>
+                    <option value="en">Anglais 🇬🇧</option>
+                    <option value="fr">Français 🇫🇷</option>
+                    <option value="es">Espagnol 🇪🇸</option>
+                    <option value="de">Allemand 🇩🇪</option>
+                    <option value="it">Italien 🇮🇹</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="text"><i class="fas fa-comment-dots"></i> Texte à traduire:</label>
+                <textarea class="form-control" id="text" name="text" rows="5" 
+                         placeholder="Écrivez ou cliquez sur 'Parler' pour dicter..." required></textarea>
+                <div class="volume-meter">
+                    <div class="volume-level" id="volume-level"></div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-language"></i> Traduire
+                </button>
+            </div>
+        </form>
+        
+        
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const translationForm = document.getElementById('translation-form');
+        let recognition;
+        let isRecording = false;
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+
+            recognition.onstart = function() {
+                isRecording = true;
+                document.getElementById('record-btn')?.classList.add('recording');
+                console.log("Enregistrement démarré");
+            };
+
+            recognition.onresult = function(event) {
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                        document.getElementById('text').value = event.results[i][0].transcript;
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+                document.getElementById('text').value = interimTranscript;
+            };
+
+            recognition.onend = function() {
+                isRecording = false;
+                document.getElementById('record-btn')?.classList.remove('recording');
+                console.log("Enregistrement terminé");
+            };
+
+            recognition.onerror = function(event) {
+                console.error("Erreur de reconnaissance vocale:", event.error);
+                document.getElementById('translation-result').innerHTML = 
+                    `<div class="alert alert-danger">Erreur de reconnaissance vocale: ${event.error}</div>`;
+            };
+        }
+
+        function handleRecordClick() {
+            if (!recognition) return;
+            console.log("Bouton Parler cliqué");
+            const sourceLang = document.getElementById('source_lang').value;
+            console.log("Langue source sélectionnée:", sourceLang);
+
+            const langMap = {
+                'fr': 'fr-FR',
+                'en': 'en-US',
+                'es': 'es-ES',
+                'de': 'de-DE',
+                'it': 'it-IT'
+            };
+
+            if (isRecording) {
+                console.log("Arrêt de l'enregistrement");
+                recognition.stop();
+            } else {
+                console.log("Démarrage de l'enregistrement");
+                recognition.lang = langMap[sourceLang] || 'en-US';
+                try {
+                    recognition.start();
+                } catch (error) {
+                    console.error("Erreur lors du démarrage de l'enregistrement:", error);
+                    alert("Impossible de démarrer l'enregistrement: " + error.message);
+                }
+            }
+        }
+
+        // Form submission
+        translationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            console.log("Formulaire soumis");
+            const formData = new FormData(translationForm);
+
+            fetch('/translation/', {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+            .then(response => {
+                console.log("Response status:", response.status);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                console.log("Réponse de traduction reçue:", data);
+                let resultHTML = `<div class="alert alert-success"><strong>Traduction:</strong> ${data.translated_text}</div>`;
+                if (data.audio_file) {
+                    resultHTML += `
+                        <div class="audio-player">
+                            <audio controls id="audio-player" class="mt-2">
+                                <source src="/static/${data.audio_file}" type="audio/mpeg">
+                                Votre navigateur ne supporte pas l'élément audio.
+                            </audio>
+                        </div>`;
+                } else if (data.error) {
+                    resultHTML += `<div class="alert alert-warning">${data.error}</div>`;
+                }
+                document.getElementById('translation-result').innerHTML = resultHTML;
+
+                if (data.audio_file) {
+                    const audio = document.getElementById('audio-player');
+                    if (audio) {
+                        console.log("Attempting to play audio:", `/static/${data.audio_file}`);
+                        audio.load();
+                        audio.play().catch(error => {
+                            console.error("Erreur de lecture audio:", error);
+                            document.getElementById('translation-result').innerHTML += 
+                                `<div class="alert alert-warning">Impossible de lire l'audio: ${error.message}</div>`;
+                        });
+                    }
+                }
+            })
+            .catch(error => {
+                console.error("Erreur de traduction:", error);
+                document.getElementById('translation-result').innerHTML = 
+                    '<div class="alert alert-danger">Erreur lors de la traduction: ' + error.message + '</div>';
+            });
+        });
+
+        // Add event listener for record button if it exists
+        document.getElementById('record-btn')?.addEventListener('click', handleRecordClick);
+    });
+</script>
+{% endblock %}

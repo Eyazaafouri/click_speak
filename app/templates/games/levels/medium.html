@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .medium-game-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f2f5;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    .medium-game-title {
+        color: #2c3e50;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+    
+    .medium-game-info {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .medium-game-info p {
+        margin: 0;
+        font-size: 1.1em;
+        color: #3498db;
+        font-weight: 500;
+    }
+    
+    .medium-question-card {
+        border-radius: 12px;
+        border: 2px solid #3498db;
+        background-color: #fff;
+        box-shadow: 0 8px 16px rgba(52, 152, 219, 0.2);
+        margin-bottom: 20px;
+    }
+    
+    .medium-question-header {
+        background-color: #3498db;
+        color: white;
+        padding: 15px;
+        border-radius: 10px 10px 0 0;
+        font-weight: 500;
+    }
+    
+    .medium-question-body {
+        padding: 20px;
+    }
+    
+    .medium-question-text {
+        font-size: 1.2em;
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+    
+    .medium-option {
+        margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 8px;
+        background-color: #ecf0f1;
+        transition: all 0.3s ease;
+    }
+    
+    .medium-option:hover {
+        background-color: #dfe6e9;
+    }
+    
+    .medium-option input[type="radio"] {
+        margin-right: 10px;
+    }
+    
+    .medium-submit-btn {
+        background-color: #2ecc71;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 25px;
+        font-weight: 500;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .medium-submit-btn:hover {
+        background-color: #27ae60;
+    }
+    
+    .medium-change-btn {
+        background-color: #e74c3c;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 25px;
+        font-weight: 500;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .medium-change-btn:hover {
+        background-color: #c0392b;
+    }
+</style>
+
+<div class="container mt-4 medium-game-container">
+    <h2 class="medium-game-title">Niveau Moyen - {{ language.name }} (Question {{ question_index }}/{{ total_questions }})</h2>
+    
+    <div class="medium-game-info">
+        <p>Score : {{ session.current_score }}</p>
+        <p>Tentatives restantes : {{ session.attempts_left }}</p>
+        
+    </div>
+    
+    <div class="card medium-question-card">
+        <div class="medium-question-header">
+            <h5>Question {{ question_index }}</h5>
+        </div>
+        <div class="medium-question-body">
+            <p class="medium-question-text">{{ question.question }}</p>
+            <form method="POST" action="{{ url_for('games.submit_answer', difficulty='medium') }}">
+                <input type="hidden" name="session_id" value="{{ session._id }}">
+                {% for option in question.options %}
+                <div class="form-check medium-option">
+                    <input class="form-check-input" type="radio" name="answer" value="{{ option }}" required id="option{{ loop.index }}">
+                    <label class="form-check-label" for="option{{ loop.index }}">{{ option }}</label>
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn medium-submit-btn mt-3">
+                    Valider la réponse
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('games.select_language') }}" class="btn medium-change-btn mt-3">
+        Changer de langue
+    </a>
+</div>
+{% endblock %}

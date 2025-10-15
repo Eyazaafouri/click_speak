@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container kids-edit-container">
+    <h1 class="text-center mb-4" style="color: #ff6b9d; text-shadow: 2px 2px 0px #fff;">
+        ✏️ Modifier mon petit ami {{ user.name }} 🧸
+    </h1>
+    
+    <form method="POST" class="p-4 rounded-lg" style="background-color: #fff9e6; border: 3px dashed #ff85a2;">
+        <div class="form-group mb-3">
+            <label for="name" class="form-label" style="color: #ff6b9d; font-weight: bold;">
+                🏷️ Nom
+            </label>
+            <input type="text" class="form-control kids-input" id="name" name="name" 
+                   value="{{ user.name }}" required
+                   style="border-radius: 15px; border: 2px solid #a6e3ff;">
+        </div>
+        
+        <div class="form-group mb-3">
+            <label for="email" class="form-label" style="color: #ff6b9d; font-weight: bold;">
+                ✉️ Email
+            </label>
+            <input type="email" class="form-control kids-input" id="email" name="email" 
+                   value="{{ user.email }}" required
+                   style="border-radius: 15px; border: 2px solid #a6e3ff;">
+        </div>
+        
+        <div class="form-group mb-4">
+            <label for="role" class="form-label" style="color: #ff6b9d; font-weight: bold;">
+                👑 Rôle
+            </label>
+            <select class="form-select kids-select" id="role" name="role"
+                    style="border-radius: 15px; border: 2px solid #a6e3ff; background-color: white;">
+                <option value="user" {% if user.role == 'user' %}selected{% endif %}>
+                    🧒 Petit Explorateur
+                </option>
+                <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>
+                    🦸 Super Héros
+                </option>
+            </select>
+        </div>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <button type="submit" class="btn kids-btn" 
+                    style="background-color: #8bd3ff; border-radius: 20px; padding: 8px 20px;">
+                💾 Sauvegarder
+            </button>
+            <a href="{{ url_for('admin.list_users') }}" class="btn kids-btn" 
+               style="background-color: #ffd166; border-radius: 20px; padding: 8px 20px;">
+               🚪 Annuler
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .kids-edit-container {
+        max-width: 600px;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    
+    .kids-input:focus, .kids-select:focus {
+        border-color: #ff6b9d !important;
+        box-shadow: 0 0 0 0.25rem rgba(255, 107, 157, 0.25);
+    }
+    
+    .kids-btn:hover {
+        transform: scale(1.05);
+        transition: transform 0.2s;
+    }
+    
+    .kids-btn:active {
+        transform: scale(0.98);
+    }
+    
+    .form-control, .form-select {
+        padding: 10px 15px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Thème Kids Ultra */
+    :root {
+        --primary: #FF6B6B;
+        --secondary: #4ECDC4;
+        --accent: #FFD166;
+        --dark: #5F6CAF;
+        --light: #F9F7FE;
+        --success: #4ECDC4;
+        --error: #FF6B6B;
+    }
+    
+    body {
+        background-color: #f0f9ff;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%234ecdc4' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    
+    .kids-history-container {
+        font-family: 'Baloo 2', 'Comic Sans MS', cursive, sans-serif;
+        background-color: white;
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: 3px solid var(--accent);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+    
+    .kids-history-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 15px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        z-index: 2;
+    }
+    
+    .kids-game-title {
+        color: var(--dark);
+        text-shadow: 2px 2px 0px rgba(255,214,102,0.3);
+        margin-bottom: 25px;
+        font-weight: 800;
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--dark));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        padding: 0 10px;
+    }
+    
+    .kids-game-title::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 10px;
+        width: calc(100% - 20px);
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        border-radius: 2px;
+    }
+    
+    .kids-score {
+        background-color: white;
+        padding: 15px 25px 15px 35px;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        font-size: 1.3rem;
+        margin-bottom: 30px !important;
+        border: 3px dashed var(--secondary);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .kids-score::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(transparent, transparent, transparent, var(--accent));
+        animation: rotate 4s linear infinite;
+    }
+    
+    .kids-score::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        background: white;
+        border-radius: 50px;
+    }
+    
+    .kids-score i {
+        font-size: 1.8rem;
+        margin-right: 15px;
+        color: var(--accent);
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    .kids-score span {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .kids-score strong {
+        color: var(--primary);
+        font-size: 1.5rem;
+       margin-left: 1px
+    }
+    
+    h3 {
+        color: var(--dark);
+        margin-bottom: 25px;
+        font-weight: 700;
+        position: relative;
+        padding-left: 20px;
+        font-size: 1.8rem;
+    }
+    
+    h3::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 80%;
+        width: 8px;
+        background: linear-gradient(to bottom, var(--primary), var(--accent));
+        border-radius: 5px;
+    }
+    
+    .list-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+    }
+    
+    .list-group-item {
+        border: none;
+        border-radius: 20px !important;
+        margin-bottom: 0 !important;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        overflow: hidden;
+        position: relative;
+        padding: 0 !important;
+        border: 3px solid transparent;
+    }
+    
+    .list-group-item:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    
+    .answer-content {
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+        height: 100%;
+    }
+    
+    .bg-success {
+        background: linear-gradient(135deg, var(--success), #2a9d8f) !important;
+        border-color: #2a9d8f !important;
+    }
+    
+    .bg-danger {
+        background: linear-gradient(135deg, var(--error), #e63946) !important;
+        border-color: #e63946 !important;
+    }
+    
+    .list-group-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+        z-index: 0;
+    }
+    
+    .list-group-item p {
+        margin-bottom: 10px;
+        font-size: 1.15rem;
+        position: relative;
+    }
+    
+    .list-group-item strong {
+        color: #fffacd;
+        font-weight: 600;
+    }
+    
+    .correct-icon, .incorrect-icon {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 1.8rem;
+        opacity: 0.8;
+    }
+    
+    .correct-icon {
+        color: #fffacd;
+    }
+    
+    .incorrect-icon {
+        color: #ffccd5;
+    }
+    
+    .text-muted {
+        color: var(--dark) !important;
+        font-size: 1.2rem;
+        padding: 25px;
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        border: 2px dashed var(--accent);
+        text-align: center;
+    }
+    
+    .btn-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 40px;
+    }
+    
+    .kids-result-btn {
+        border: none;
+        border-radius: 50px;
+        padding: 15px 30px;
+        font-weight: bold;
+        font-size: 1.2rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: inline-flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        min-width: 200px;
+        justify-content: center;
+    }
+    
+    .kids-result-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+        z-index: -1;
+        transition: opacity 0.3s;
+        opacity: 0;
+    }
+    
+    .kids-result-btn:hover::before {
+        opacity: 1;
+    }
+    
+    .kids-primary-btn {
+        background-color: var(--secondary);
+        color: white;
+    }
+    
+    .kids-primary-btn:hover {
+        background-color: #3aa8d8;
+        transform: translateY(-3px) scale(1.05);
+        color: white;
+        box-shadow: 0 8px 20px rgba(78, 205, 196, 0.3);
+    }
+    
+    .kids-secondary-btn {
+        background-color: var(--accent);
+        color: #333;
+    }
+    
+    .kids-secondary-btn:hover {
+        background-color: #ffb347;
+        transform: translateY(-3px) scale(1.05);
+        color: #333;
+        box-shadow: 0 8px 20px rgba(255, 209, 102, 0.3);
+    }
+    
+    /* Animations */
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+    
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+    
+    .kids-score i {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .correct-icon {
+        animation: pulse 2s ease infinite;
+    }
+    
+    /* Éléments décoratifs */
+    .confetti {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background-color: var(--accent);
+        opacity: 0;
+        z-index: 10;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .kids-history-container {
+            padding: 20px 15px;
+            border-radius: 15px;
+        }
+        
+        .list-group {
+            grid-template-columns: 1fr;
+        }
+        
+        .kids-game-title {
+            font-size: 2rem;
+        }
+        
+        .kids-result-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="container mt-4 kids-history-container">
+    <h2 class="kids-game-title">Historique des Réponses - {{ language.name }}</h2>
+    
+    <div class="kids-score mb-4">
+        <i class="fas fa-trophy"></i>
+        <span>Score Final : <strong>{{ session.final_score or session.current_score }}</strong></span>
+    </div>
+    
+    <h3>Vos Réponses</h3>
+    {% if answers %}
+    <div class="list-group">
+        {% for answer in answers %}
+        <div class="list-group-item mb-3 p-3 rounded {% if answer.correct %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+            <div class="answer-content">
+                {% if answer.correct %}
+                <i class="fas fa-check-circle correct-icon"></i>
+                {% else %}
+                <i class="fas fa-times-circle incorrect-icon"></i>
+                {% endif %}
+                <p><strong>Question :</strong> {{ answer.question }}</p>
+                <p><strong>Votre Réponse :</strong> {{ answer.user_answer }}</p>
+                <p><strong>Bonne Réponse :</strong> {{ answer.correct_answer }}</p>
+                {% if not answer.correct %}
+                <p><strong>Explication :</strong> {{ answer.explanation }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Aucun historique des réponses disponible pour cette session. Cette fonctionnalité a été ajoutée après la création de cette partie. Commencez une nouvelle partie pour voir vos réponses !</p>
+    {% endif %}
+    
+    <div class="btn-container">
+        <a href="{{ url_for('games.start', difficulty=session.difficulty) }}" class="btn kids-result-btn kids-primary-btn">
+            <i class="fas fa-redo me-2"></i>
+            Rejouer
+        </a>
+        <a href="{{ url_for('games.levels') }}" class="btn kids-result-btn kids-secondary-btn">
+            <i class="fas fa-arrow-left me-2"></i>
+            Retour aux Niveaux
+        </a>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+    // Animation de confettis au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.querySelector('.kids-history-container');
+        const colors = ['#FF6B6B', '#4ECDC4', '#FFD166', '#5F6CAF'];
+        
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = -20 + 'px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.width = Math.random() * 10 + 5 + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear ${Math.random() * 2}s forwards`;
+            container.appendChild(confetti);
+            
+            // Animation CSS dynamique
+            const keyframes = `
+                @keyframes fall {
+                    to {
+                        transform: translateY(calc(100vh + 20px)) rotate(${Math.random() * 360}deg);
+                        opacity: ${Math.random() * 0.5};
+                    }
+                }
+            `;
+            const style = document.createElement('style');
+            style.innerHTML = keyframes;
+            document.head.appendChild(style);
+        }
+        
+        // Animation du score si c'est un bon score
+        const score = parseInt("{{ session.final_score or session.current_score }}");
+        if (score > 30) {  // Seuil pour considérer un bon score
+            const trophy = document.querySelector('.kids-score i');
+            trophy.style.animation = 'pulse 0.5s ease infinite, float 3s ease-in-out infinite';
+            trophy.style.color = '#FFD700';
+        }
+    });
+</script>
+{% endblock %}

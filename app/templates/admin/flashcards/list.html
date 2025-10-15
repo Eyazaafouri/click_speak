@@ -1,0 +1,209 @@
+{% extends "/base.html" %}
+
+{% block content %}
+<style>
+    /* Style général pour le thème kids */
+    .flashcards-container {
+        background-color: #f9f7ff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    h2 {
+        color: #6a4c93;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .btn-primary {
+        background-color: #8a5a44;
+        border-color: #8a5a44;
+        border-radius: 50px;
+        padding: 10px 20px;
+        font-weight: bold;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background-color: #6a4c93;
+        border-color: #6a4c93;
+        transform: scale(1.05);
+    }
+    .btn-secondary {
+        background-color: #508a44;
+        border-color: #44c92c;
+        border-radius: 50px;
+        padding: 10px 20px;
+        font-weight: bold;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        transition: all 0.3s;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #e48303;
+        border-color: #d5860f;
+        transform: scale(1.05);
+    }
+    
+    .table {
+        background-color: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .table thead {
+        background-color: #6a4c93;
+        color: white;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    
+    .table th {
+        border-bottom: none;
+        font-size: 1.1em;
+    }
+    
+    .table tbody tr:nth-child(even) {
+        background-color: #f3e9ff;
+    }
+    
+    .table tbody tr:hover {
+        background-color: #e2d5f7;
+        transform: scale(1.01);
+        transition: all 0.2s;
+    }
+    
+    .btn-sm {
+        border-radius: 20px;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        margin: 2px;
+        transition: all 0.2s;
+    }
+    
+    .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+        color: #6a4c93;
+    }
+    
+    .btn-danger {
+        background-color: #ff6b6b;
+        border-color: #ff6b6b;
+    }
+    
+    .btn-sm:hover {
+        transform: scale(1.1);
+    }
+    
+    .text-center {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        color: #6a4c93;
+        font-size: 1.2em;
+    }
+    
+    /* Animation pour les boutons */
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    
+    .btn-primary:hover {
+        animation: bounce 0.5s;
+    }
+    
+    .card-preview {
+        max-width: 100px;
+        max-height: 100px;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="flashcards-container">
+    <h2>✨ Flashcards pour {{ level.name }} ✨</h2>
+    <div class="text-center mb-4">
+        <a href="{{ url_for('admin.add_flashcard', level_id=level._id) }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Ajouter une flashcard
+        </a>
+        <a href="{{ url_for('admin.list_levels', language_id=level.language_id|string) }}" class="btn btn-secondary" >
+                ← Retour
+            </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-image"></i> Image</th>
+                    <th><i class="fas fa-music"></i> Audio</th>
+                    <th><i class="fas fa-cogs"></i> Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if flashcards %}
+                {% for card in flashcards.cards %}
+                <tr>
+                    <td>
+                        {% if card.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + card.image) }}" class="card-preview">
+                        {% else %}
+                        <span class="text-muted">Aucune image</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if card.audio %}
+                        <audio controls style="height: 30px; width: 200px;">
+                            <source src="{{ url_for('static', filename='uploads/' + card.audio) }}" type="audio/mpeg">
+                        </audio>
+                        {% else %}
+                        <span class="text-muted">Aucun audio</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex">
+                            <a href="{{ url_for('admin.edit_flashcard', level_id=level._id, card_index=loop.index0) }}" 
+                               class="btn btn-sm btn-warning me-2">
+                               <i class="fas fa-edit"></i> Éditer
+                            </a>
+                            <form method="post" action="{{ url_for('admin.delete_flashcard', level_id=level._id, card_index=loop.index0) }}" 
+                                  onsubmit="return confirm('Supprimer cette flashcard?');">
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    <i class="fas fa-trash-alt"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="3" class="text-center py-4">
+                        <i class="fas fa-book-open fa-2x mb-3" style="color: #6a4c93;"></i><br>
+                        Aucune flashcard pour ce niveau
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Font Awesome pour les icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<script>
+    // Ajout d'un effet au survol des cartes
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+            row.style.transform = 'scale(1.01)';
+            row.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+        });
+        row.addEventListener('mouseleave', () => {
+            row.style.transform = '';
+            row.style.boxShadow = '';
+        });
+    });
+</script>
+{% endblock %}

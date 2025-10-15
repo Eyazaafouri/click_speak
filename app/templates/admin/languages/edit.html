@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container kids-theme">
+    <h1 class="text-center mb-4 rainbow-text">✏️ Modifier la Langue </h1>
+    
+    <div class="card shadow-lg" style="border-radius: 20px; background-color: #fff9e6; border: 3px dashed #ff85a2;">
+        <div class="card-body p-4">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="code" class="form-label" style="color: #ff6b9d; font-weight: bold;">
+                        🏷️ Code (2 lettres)
+                    </label>
+                    <input type="text" class="form-control kids-input" id="code" name="code" 
+                           value="{{ language.code }}" maxlength="2" required pattern="[a-zA-Z]{2}" 
+                           title="2 lettres seulement">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="name" class="form-label" style="color: #ff6b9d; font-weight: bold;">
+                        📛 Nom Complet
+                    </label>
+                    <input type="text" class="form-control kids-input" id="name" name="name" 
+                           value="{{ language.name }}" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label" style="color: #ff6b9d; font-weight: bold;">
+                        🖼️ Icône Actuelle
+                    </label>
+                    {% if language.icon_filename %}
+                    <div class="mb-2">
+                        <img src="{{ url_for('static', filename='uploads/language_icons/' + language.icon_filename) }}" 
+                             class="img-thumbnail" style="max-height: 50px;">
+                    </div>
+                    {% endif %}
+                    
+                    <label for="icon" class="form-label" style="color: #ff6b9d; font-weight: bold;">
+                        Nouvelle Icône (PNG/JPG/SVG)
+                    </label>
+                    <input type="file" class="form-control kids-input" id="icon" name="icon" 
+                           accept="image/*">
+                </div>
+                
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="submit" class="btn kids-btn" 
+                            style="background-color: #8bd3ff; border-radius: 20px; padding: 10px 30px;">
+                        💾 Enregistrer
+                    </button>
+                    <a href="{{ url_for('admin.list_languages') }}" class="btn kids-btn" 
+                       style="background-color: #ffd166; border-radius: 20px; padding: 10px 30px;">
+                       🚪 Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .kids-input {
+        border: 2px solid #a6e3ff;
+        padding: 10px 15px;
+        transition: all 0.3s;
+        border-radius: 15px;
+        width: 100%;
+    }
+    
+    .kids-input:focus {
+        border-color: #ff6b9d;
+        box-shadow: 0 0 0 0.25rem rgba(255, 107, 157, 0.25);
+        outline: none;
+    }
+    
+    .rainbow-text {
+        background: linear-gradient(to right, #ff6b6b, #ff8e6b, #ffb56b, #ffdf6b, #8bd3ff, #a6e3ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: rainbow 3s ease infinite;
+        background-size: 400% 100%;
+    }
+    
+    @keyframes rainbow {
+        0%, 100% { background-position: 0 0; }
+        50% { background-position: 100% 0; }
+    }
+</style>
+{% endblock %}

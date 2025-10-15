@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Style général */
+    .game-level-container {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background-color: #f9f7fe;
+        padding: 30px;
+        border-radius: 20px;
+        position: relative;
+    }
+    
+    /* Bouton retour */
+     .language-change-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;  /* Aligné à gauche maintenant */
+        background-color: #ff85a2; /* Rose vif */
+        border: none;
+        border-radius: 50px;
+        padding: 8px 20px;
+        font-weight: bold;
+        color: white; /* Texte blanc pour meilleur contraste */
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        z-index: 10;
+        border: 2px dashed #ff6b6b; /* Bordure en pointillés */
+    }
+    
+    .language-change-btn:hover {
+        background-color: #8bd3ff;
+        transform: scale(1.05);
+        text-decoration: none;
+    }
+    
+    .language-change-icon {
+        margin-right: 8px;
+        color: white;
+    }
+    
+    /* Titres */
+   .game-level-title {
+        color: #5f6caf;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        padding-top: 10px;
+        margin-top: 20px; /* Espace pour le bouton */
+    }
+    
+    /* Texte descriptif */
+    .game-level-description {
+        color: #5f6caf;
+        font-size: 1.1em;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    /* Cartes de niveau */
+    .level-card {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+    
+    .level-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+    
+    /* En-têtes des cartes */
+    .level-card .card-header {
+        border-bottom: none;
+        font-weight: bold;
+        font-size: 1.2em;
+    }
+    
+    .level-easy .card-header {
+        background-color: #4ecdc4 !important;
+    }
+    
+    .level-medium .card-header {
+        background-color: #ffd166 !important;
+        color: #333 !important;
+    }
+    
+    .level-hard .card-header {
+        background-color: #ff6b6b !important;
+    }
+    
+    /* Corps des cartes */
+    .level-card .card-body {
+        padding: 20px;
+        background-color: #fff;
+    }
+    
+    /* Boutons */
+    .level-btn {
+        border-radius: 50px;
+        padding: 8px 20px;
+        font-weight: bold;
+        border: none;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .btn-easy {
+        background-color: #4ecdc4;
+        color: white;
+    }
+    
+    .btn-medium {
+        background-color: #ffd166;
+        color: #333;
+    }
+    
+    .btn-hard {
+        background-color: #ff6b6b;
+        color: white;
+    }
+    
+    .level-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    
+    /* Icônes */
+    .level-icon {
+        margin-right: 8px;
+        font-size: 1.1em;
+    }
+</style>
+
+<div class="container mt-4 game-level-container">
+    <!-- Bouton de changement de langue -->
+    <a href="{{ url_for('games.select_language') }}" class="language-change-btn">
+        <i class="fas fa-language language-change-icon"></i>
+        {% if language.code == 'an' %}
+        Change Language
+        {% elif language.code == 'fr' %}
+        Changer de langue
+        {% else %}
+        Changer de langue
+        {% endif %}
+    </a>
+    
+    <h2 class="game-level-title">
+        {% if language.code == 'an' %}
+        Choose a game level
+        {% elif language.code == 'fr' %}
+        Choisissez un niveau de jeu
+        {% else %}
+        Choisissez un niveau de jeu ({{ language.name }})
+        {% endif %}
+    </h2>
+    <p class="game-level-description">
+        {% if language.code == 'an' %}
+        Learn {{ language.name }} by playing! Select a level to start:
+        {% elif language.code == 'fr' %}
+        Apprenez {{ language.name }} en jouant ! Sélectionnez un niveau pour commencer :
+        {% else %}
+        Apprenez {{ language.name }} en jouant ! Sélectionnez un niveau pour commencer : ({{ language.name }})
+        {% endif %}
+    </p>
+    <div class="row">
+        <!-- Niveau Facile -->
+        <div class="col-md-4 mb-4">
+            <div class="card text-center level-card level-easy">
+                <div class="card-header text-white">
+                    <h5>
+                        {% if language.code == 'an' %}
+                        Easy Level
+                        {% elif language.code == 'fr' %}
+                        Niveau Facile
+                        {% else %}
+                        Niveau Facile ({{ language.name }})
+                        {% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        {% if language.code == 'an' %}
+                        Perfect for beginners with simple questions.
+                        {% elif language.code == 'fr' %}
+                        Idéal pour débuter avec des questions simples.
+                        {% else %}
+                        Idéal pour débuter avec des questions simples. ({{ language.name }})
+                        {% endif %}
+                    </p>
+                    <a href="{{ url_for('games.start', difficulty='easy') }}" class="btn btn-easy level-btn">
+                        <i class="fas fa-play level-icon"></i>
+                        {% if language.code == 'an' %}
+                        Play
+                        {% elif language.code == 'fr' %}
+                        Jouer
+                        {% else %}
+                        Jouer ({{ language.name }})
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Niveau Moyen -->
+        <div class="col-md-4 mb-4">
+            <div class="card text-center level-card level-medium">
+                <div class="card-header">
+                    <h5>
+                        {% if language.code == 'an' %}
+                        Medium Level
+                        {% elif language.code == 'fr' %}
+                        Niveau Moyen
+                        {% else %}
+                        Niveau Moyen ({{ language.name }})
+                        {% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        {% if language.code == 'an' %}
+                        Test your knowledge with intermediate challenges.
+                        {% elif language.code == 'fr' %}
+                        Testez vos connaissances avec des défis intermédiaires.
+                        {% else %}
+                        Testez vos connaissances avec des défis intermédiaires. ({{ language.name }})
+                        {% endif %}
+                    </p>
+                    <a href="{{ url_for('games.start', difficulty='medium') }}" class="btn btn-medium level-btn">
+                        <i class="fas fa-play level-icon"></i>
+                        {% if language.code == 'an' %}
+                        Play
+                        {% elif language.code == 'fr' %}
+                        Jouer
+                        {% else %}
+                        Jouer ({{ language.name }})
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Niveau Difficile -->
+        <div class="col-md-4 mb-4">
+            <div class="card text-center level-card level-hard">
+                <div class="card-header text-white">
+                    <h5>
+                        {% if language.code == 'an' %}
+                        Hard Level
+                        {% elif language.code == 'fr' %}
+                        Niveau Difficile
+                        {% else %}
+                        Niveau Difficile ({{ language.name }})
+                        {% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        {% if language.code == 'an' %}
+                        For {{ language.name }} experts!
+                        {% elif language.code == 'fr' %}
+                        Pour les experts en {{ language.name }} !
+                        {% else %}
+                        Pour les experts en {{ language.name }} ! ({{ language.name }})
+                        {% endif %}
+                    </p>
+                    <a href="{{ url_for('games.start', difficulty='hard') }}" class="btn btn-hard level-btn">
+                        <i class="fas fa-play level-icon"></i>
+                        {% if language.code == 'an' %}
+                        Play
+                        {% elif language.code == 'fr' %}
+                        Jouer
+                        {% else %}
+                        Jouer ({{ language.name }})
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ajoutez ceci dans votre base.html si ce n'est pas déjà fait -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+{% endblock %}

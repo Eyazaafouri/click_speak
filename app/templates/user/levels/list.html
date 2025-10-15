@@ -1,0 +1,540 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Variables CSS */
+    :root {
+        --primary-blue: #4dabf7;
+        --primary-blue-light: #74b9ff;
+        --secondary-orange: #ffb56b;
+        --secondary-orange-light: #ffd166;
+        --accent-pink: #ff758f;
+        --accent-pink-light: #ff8e6b;
+        --white: #ffffff;
+        --text-dark: #333;
+        --text-medium: #555;
+        --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.15);
+        --border-radius: 20px;
+        --font-family: 'Bubblegum Sans', cursive, sans-serif;
+    }
+
+    /* General Styles */
+    body {
+        background: radial-gradient(circle at top left, #f0f9ff 0%, #ffe6f0 100%);
+        font-family: var(--font-family);
+        overflow-x: hidden;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    /* Animated Background */
+    .background-elements {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .edu-bubble {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        animation: floatBubble 15s infinite ease-in-out;
+        filter: blur(1px);
+    }
+
+    @keyframes floatBubble {
+        0%, 100% {
+            transform: translateY(0) translateX(0) scale(1);
+        }
+        50% {
+            transform: translateY(-100px) translateX(30px) scale(1.1);
+        }
+    }
+
+    .shape {
+        position: absolute;
+        opacity: 0.1;
+        animation: floatShape 20s infinite linear;
+    }
+
+    .triangle {
+        width: 0;
+        height: 0;
+        border-left: 30px solid transparent;
+        border-right: 30px solid transparent;
+        border-bottom: 50px solid var(--primary-blue);
+    }
+
+    .circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--accent-pink);
+    }
+
+    @keyframes floatShape {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0.1;
+        }
+        50% {
+            transform: translateY(-150px) rotate(180deg);
+            opacity: 0.3;
+        }
+        100% {
+            transform: translateY(0) rotate(360deg);
+            opacity: 0.1;
+        }
+    }
+
+    /* Header Styles */
+    .page-header {
+        text-align: center;
+        margin: 2rem 0 3rem;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rainbow-text {
+        background: linear-gradient(90deg,
+            var(--accent-pink), var(--accent-pink-light), var(--secondary-orange),
+            var(--primary-blue), var(--primary-blue-light), #a18dff);
+        background-clip: text;
+        color: transparent;
+        font-size: 2.8rem;
+        font-weight: bold;
+        display: inline-block;
+        background-size: 300%;
+        animation: rainbow 4s ease infinite, pulse 2s ease infinite;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes rainbow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    .language-code {
+        display: inline-block;
+        background: linear-gradient(45deg, var(--primary-blue), var(--primary-blue-light));
+        color: var(--white);
+        padding: 0.3rem 1.2rem;
+        border-radius: 50px;
+        font-size: 1.3rem;
+        margin-left: 1rem;
+        transform: rotate(-5deg);
+        box-shadow: var(--shadow);
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: rotate(-5deg) translateY(0); }
+        50% { transform: rotate(-5deg) translateY(-5px); }
+    }
+
+    /* Button Styles */
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-kids {
+        border: none;
+        border-radius: var(--border-radius);
+        padding: 0.8rem 1.8rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: inline-flex;
+        align-items: center;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        text-decoration: none !important;
+    }
+
+    .btn-kids-secondary {
+        background: linear-gradient(45deg, var(--secondary-orange), var(--secondary-orange-light));
+        color: var(--white);
+    }
+
+    .btn-kids-secondary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .btn-icon {
+        margin-right: 0.5rem;
+        font-size: 1.3rem;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-kids:hover .btn-icon {
+        transform: scale(1.2);
+    }
+
+    /* Level Cards */
+    .levels-container {
+        max-width: 900px;
+        margin: 0 auto;
+        animation: fadeIn 1s ease-out;
+    }
+
+    .level-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: var(--border-radius);
+        padding: 1.8rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        border-left: 8px solid var(--primary-blue);
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(5px);
+        transform-style: preserve-3d;
+        cursor: pointer;
+    }
+
+    .level-card:hover {
+        transform: translateY(-10px) rotateX(5deg);
+        box-shadow: var(--shadow-hover);
+        border-left-color: var(--accent-pink);
+    }
+
+    .level-card:nth-child(odd):hover {
+        transform: translateY(-10px) rotateX(-5deg);
+    }
+
+    .level-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .level-badge {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+        color: var(--white);
+        font-weight: bold;
+        font-size: 1.4rem;
+        margin-right: 1rem;
+        flex-shrink: 0;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+    }
+
+    .level-card:hover .level-badge {
+        transform: scale(1.1);
+        background: linear-gradient(135deg, var(--accent-pink), var(--accent-pink-light));
+    }
+
+    .level-title {
+        font-size: 1.6rem;
+        color: var(--primary-blue);
+        margin: 0;
+        flex-grow: 1;
+        transition: all 0.3s ease;
+    }
+
+    .level-card:hover .level-title {
+        color: var(--accent-pink);
+        transform: translateX(5px);
+    }
+
+    .level-description {
+        color: var(--text-medium);
+        padding-left: 70px;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        transition: all 0.3s ease;
+    }
+
+    .level-card:hover .level-description {
+        color: var(--text-dark);
+        transform: translateX(5px);
+    }
+
+    .level-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        justify-content: center;
+    }
+
+    .btn-flashcards {
+        background: linear-gradient(45deg, #a18dff, #7b6cff);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 0.8rem 1.8rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        text-decoration: none;
+    }
+
+    .btn-flashcards:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        animation: fadeIn 1s ease-out;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        color: var(--primary-blue-light);
+        margin-bottom: 1.5rem;
+        animation: bounce 2s infinite;
+    }
+
+    .btn-demo {
+    background: linear-gradient(45deg, #ff758f, #ff8e6b);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0.8rem 1.8rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-decoration: none;
+}
+
+.btn-demo:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(45deg, #ff8e6b, #ff758f);
+}
+    
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .rainbow-text {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .language-code {
+            margin-left: 0;
+            transform: rotate(0);
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-kids {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .level-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .level-badge {
+            margin-bottom: 1rem;
+            margin-right: 0;
+        }
+
+        .level-description {
+            padding-left: 0;
+        }
+
+        .level-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-demo, .btn-flashcards {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+    }
+    }
+</style>
+
+<!-- Animated Background -->
+<div class="background-elements">
+    {% for i in range(10) %}
+    <div class="edu-bubble" style="
+        width: {{ range(50, 150)|random }}px;
+        height: {{ range(50, 150)|random }}px;
+        top: {{ range(0, 100)|random }}%;
+        left: {{ range(0, 100)|random }}%;
+        animation-delay: {{ range(0, 15)|random }}s;
+        opacity: {{ range(4, 9)|random / 10 }};
+    "></div>
+    {% endfor %}
+
+    <div class="shape triangle" style="top: 15%; left: 10%; animation-delay: 2s; animation-duration: 25s;"></div>
+    <div class="shape circle" style="top: 25%; left: 85%; animation-delay: 5s; animation-duration: 30s;"></div>
+    <div class="shape triangle" style="top: 70%; left: 15%; animation-delay: 8s; animation-duration: 20s; transform: rotate(180deg);"></div>
+</div>
+
+<div class="container py-5">
+    <!-- Page Header -->
+    <header class="page-header" role="banner">
+        <h1>
+            <span class="rainbow-text">Niveaux pour {{ language.name }}</span>
+            <span class="language-code">{{ language.code|upper }}</span>
+        </h1>
+    </header>
+
+    <!-- Action Buttons -->
+    <nav class="action-buttons" role="navigation">
+        <a href="{{ url_for('user.list_languages') }}" class="btn-kids btn-kids-secondary" role="button" aria-label="Retour à la liste des langues">
+            <span class="btn-icon">↩</span> Retour aux Langues
+        </a>
+    </nav>
+
+    <!-- Levels List -->
+    <section class="levels-container" role="main">
+        {% if levels %}
+        {% for level in levels %}
+        <article class="level-card" role="article" aria-labelledby="level-{{ level._id }}">
+            <div class="level-header">
+                <div class="level-badge">{{ level.order }}</div>
+                <h3 class="level-title" id="level-{{ level._id }}">{{ level.name }}</h3>
+            </div>
+            {% if level.description %}
+            <p class="level-description">{{ level.description }}</p>
+            {% endif %}
+            <div class="level-actions">
+    <a href="{{ url_for('user.view_demo', level_id=level._id) }}" 
+       class="btn-demo" 
+       role="button" 
+       aria-label="Voir la démo du niveau {{ level.name }}">
+       <span class="btn-icon">🎬</span> Apprendre avec Vidéo
+    </a>
+    <a href="{{ url_for('user.view_flashcards', level_id=level._id) }}" 
+       class="btn-flashcards" 
+       role="button" 
+       aria-label="Voir les flashcards du niveau {{ level.name }}">
+       <span class="btn-icon">🗂️</span> Apprendre avec Flashcards
+    </a>
+</div>
+        </article>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state" role="alert">
+            <div class="empty-icon">📚</div>
+            <h3 class="rainbow-text" style="animation: none; background: linear-gradient(45deg, var(--primary-blue), var(--primary-blue-light));">
+                Aucun niveau disponible pour l'instant
+            </h3>
+            <p class="mt-3">Revenez plus tard !</p>
+        </div>
+        {% endif %}
+    </section>
+</div>
+
+<script>
+    // Animation des cartes de niveau
+    document.querySelector('.levels-container').addEventListener('mouseover', (e) => {
+        const card = e.target.closest('.level-card');
+        if (!card) return;
+        const index = Array.from(card.parentNode.children).indexOf(card);
+        card.style.transform = `translateY(-10px) rotateX(${index % 2 ? '-' : ''}5deg)`;
+        card.style.boxShadow = '0 15px 30px rgba(0,0,0,0.15)';
+        card.style.borderLeftColor = 'var(--accent-pink)';
+    });
+
+    document.querySelector('.levels-container').addEventListener('mouseout', (e) => {
+        const card = e.target.closest('.level-card');
+        if (!card) return;
+        card.style.transform = '';
+        card.style.boxShadow = '0 8px 25px rgba(0,0,0,0.08)';
+        card.style.borderLeftColor = 'var(--primary-blue)';
+    });
+
+    // Animation pour le bouton flashcards
+    document.querySelectorAll('.btn-flashcards').forEach(btn => {
+        btn.addEventListener('mouseover', () => {
+            btn.style.transform = 'translateY(-3px) scale(1.05)';
+            btn.style.boxShadow = '0 15px 30px rgba(0,0,0,0.15)';
+        });
+        
+        btn.addEventListener('mouseout', () => {
+            btn.style.transform = '';
+            btn.style.boxShadow = '0 8px 25px rgba(0,0,0,0.08)';
+        });
+    });
+
+    // Effet de clic sur les cartes
+document.querySelectorAll('.level-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+        // Empêche la redirection si on clique directement sur un bouton
+        if (e.target.closest('.btn-demo, .btn-flashcards')) {
+            return;
+        }
+        
+        const demoLink = this.querySelector('.btn-demo');
+        const flashcardLink = this.querySelector('.btn-flashcards');
+        
+        // Priorité au lien demo s'il existe
+        if (demoLink) {
+            window.location.href = demoLink.href;
+        } else if (flashcardLink) {
+            window.location.href = flashcardLink.href;
+        }
+    });
+});
+
+    // Animation pour le bouton demo
+document.querySelectorAll('.btn-demo').forEach(btn => {
+    btn.addEventListener('mouseover', () => {
+        btn.style.transform = 'translateY(-3px) scale(1.05)';
+        btn.style.boxShadow = '0 15px 30px rgba(0,0,0,0.15)';
+    });
+    
+    btn.addEventListener('mouseout', () => {
+        btn.style.transform = '';
+        btn.style.boxShadow = '0 8px 25px rgba(0,0,0,0.08)';
+    });
+});
+   
+</script>
+{% endblock %}

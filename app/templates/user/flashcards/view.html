@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Style général pour le thème kids */
+    .flashcards-container {
+        background-color: #f9f7ff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    h2 {
+        color: #6a4c93;
+        font-family: 'Bubblegum Sans', cursive;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 2.2rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .flashcard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .flashcard-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        border-top: 5px solid #8a5a44;
+    }
+    
+    .flashcard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    
+    .flashcard-image {
+        width: 100%;
+        height: 200px;
+        object-fit: contain;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        background-color: #f8f9fa;
+    }
+    
+    .audio-player {
+        width: 100%;
+        margin-top: 15px;
+    }
+    
+    .no-flashcards {
+        text-align: center;
+        padding: 40px;
+        color: #6a4c93;
+    }
+    
+    .no-flashcards i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+    
+    /* Animation pour les cartes */
+    @keyframes cardAppear {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .flashcard-card {
+        animation: cardAppear 0.5s ease-out forwards;
+    }
+    
+    /* Délai d'animation pour chaque carte */
+    .flashcard-card:nth-child(1) { animation-delay: 0.1s; }
+    .flashcard-card:nth-child(2) { animation-delay: 0.2s; }
+    .flashcard-card:nth-child(3) { animation-delay: 0.3s; }
+    .flashcard-card:nth-child(4) { animation-delay: 0.4s; }
+    .flashcard-card:nth-child(5) { animation-delay: 0.5s; }
+    .flashcard-card:nth-child(n+6) { animation-delay: 0.6s; }
+    
+    /* Bouton retour */
+    .btn-back {
+        background-color: #6a4c93;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 20px;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+    }
+    
+    .btn-back:hover {
+        background-color: #8a5a44;
+        transform: scale(1.05);
+        color: white;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .flashcard-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+        }
+        
+        .flashcard-image {
+            height: 180px;
+        }
+    }
+</style>
+
+<div class="container py-4">
+    <a href="{{ url_for('user.list_levels', language_id=level.language_id) }}" class="btn btn-back">
+        <i class="fas fa-arrow-left me-2"></i> Retour aux niveaux
+    </a>
+    
+    <div class="flashcards-container">
+        <h2>
+            <i class="fas fa-images"></i> Flashcards - {{ level.name }}
+            <small class="d-block mt-2" style="font-size: 1rem; color: #8a5a44;">
+                {{ flashcards.cards|length }} cartes disponibles
+            </small>
+        </h2>
+        
+        {% if flashcards and flashcards.cards %}
+        <div class="flashcard-grid">
+            {% for card in flashcards.cards %}
+            <div class="flashcard-card">
+                {% if card.image %}
+                <img src="{{ url_for('static', filename='uploads/' + card.image) }}" 
+                     class="flashcard-image"
+                     alt="Image flashcard">
+                {% else %}
+                <div class="flashcard-image d-flex align-items-center justify-content-center">
+                    <i class="fas fa-image fa-4x text-muted"></i>
+                </div>
+                {% endif %}
+                
+                {% if card.audio %}
+                <audio controls class="audio-player">
+                    <source src="{{ url_for('static', filename='uploads/' + card.audio) }}" type="audio/mpeg">
+                    Votre navigateur ne supporte pas l'audio.
+                </audio>
+                {% else %}
+                <div class="text-muted mt-2">
+                    <i class="fas fa-volume-mute"></i> Pas d'audio disponible
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-flashcards">
+            <i class="fas fa-book-open"></i>
+            <h3>Aucune flashcard disponible pour ce niveau</h3>
+            <p>Revenez plus tard pour découvrir de nouvelles cartes !</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Font Awesome pour les icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<script>
+    // Animation au survol des cartes
+    document.querySelectorAll('.flashcard-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
+    
+    // Jouer l'audio au clic sur la carte
+    document.querySelectorAll('.flashcard-card').forEach(card => {
+        const audio = card.querySelector('audio');
+        if (audio) {
+            card.addEventListener('click', (e) => {
+                // Ne joue pas l'audio si on clique sur le player lui-même
+                if (e.target.tagName !== 'AUDIO' && !e.target.closest('audio')) {
+                    audio.currentTime = 0;
+                    audio.play();
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 fun-container">
+     <a href="{{ url_for('user.list_levels', language_id=level.language_id) }}" class="btn btn-back">
+        <i class="fas fa-arrow-left me-2"></i><span class="btn-icon">↩</span> Retour aux niveaux
+    </a>
+    <div class="card fun-main-card">
+       
+        <div class="card-header fun-main-header py-3">
+            <h3 class="mb-0 fun-level-title">🎬 {{ level.name }} - lesson 🎪</h3>
+        </div>
+         
+        <div class="card-body fun-card-body">
+            {% if level.get('demo', {}).get('video_filename') %}
+            <div class="fun-video-wrapper mb-5">
+                <div class="fun-video-frame p-2">
+                    <video controls class="fun-video-player w-100 h-100">
+                        <source src="{{ url_for('static', filename='uploads/demos/' + level.demo.video_filename) }}">
+                        Votre navigateur ne supporte pas la vidéo.
+                    </video>
+                    <div class="fun-video-controls-decoration"></div>
+                </div>
+               
+            </div>
+            {% endif %}
+            
+            {% if level.get('demo', {}).get('description') %}
+            <div class="fun-description-box p-4">
+                <h4 class="fun-description-title mb-3">📝 Description</h4>
+                <div class="fun-description-content fs-5">
+                    <p class="mb-0">{{ level.demo.description }}</p>
+                </div>
+                <div class="fun-description-corners">
+                    <span class="fun-corner fun-corner-tl">✏️</span>
+                    <span class="fun-corner fun-corner-tr">📋</span>
+                    <span class="fun-corner fun-corner-bl">📌</span>
+                    <span class="fun-corner fun-corner-br">📖</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="fun-decoration-elements">
+            <div class="fun-star fun-star-1">⭐</div>
+            <div class="fun-star fun-star-2">🌟</div>
+            <div class="fun-star fun-star-3">✨</div>
+            <div class="fun-star fun-star-4">💫</div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --fun-pink: #FF9EB7;
+        --fun-blue: #8BD3E6;
+        --fun-yellow: #FFD166;
+        --fun-purple: #B8B3E9;
+        --fun-green: #8AC926;
+        --fun-light: #FFF8F0;
+    }
+    
+    .fun-container {
+        max-width: 1000px;
+    }
+    
+    .fun-main-card {
+        border-radius: 25px;
+        border: 5px dashed var(--fun-blue);
+        background-color: var(--fun-light);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        position: relative;
+        overflow: visible;
+        padding-bottom: 3rem;
+        margin: 2rem 0;
+    }
+    
+    .fun-main-header {
+        background: linear-gradient(135deg, var(--fun-pink), var(--fun-purple));
+        border-radius: 20px 20px 0 0 !important;
+        border-bottom: 5px dotted white;
+        text-align: center;
+        padding: 1.5rem !important;
+    }
+    
+    .fun-level-title {
+        color: white;
+        text-shadow: 3px 3px 0 var(--fun-purple);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+        padding: 0.5rem 0;
+    }
+    
+    .fun-card-body {
+        padding: 3rem;
+    }
+    
+    .fun-video-wrapper {
+        position: relative;
+        margin-bottom: 3rem;
+    }
+    
+    .fun-video-frame {
+        border: 12px solid var(--fun-yellow);
+        border-radius: 20px;
+        background: black;
+        box-shadow: 0 12px 0 rgba(0,0,0,0.2);
+        overflow: hidden;
+        position: relative;
+        min-height: 500px;
+    }
+    
+    .fun-video-player {
+        width: 100%;
+        height: 100%;
+        min-height: 500px;
+        display: block;
+        object-fit: cover;
+    }
+    
+    .fun-play-hint {
+        font-size: 1.5rem;
+        color: var(--fun-purple);
+        text-align: center;
+        font-weight: bold;
+        font-family: 'Comic Sans MS', cursive;
+        animation: pulse 2s infinite;
+    }
+    
+    .fun-video-controls-decoration {
+        height: 15px;
+        background: linear-gradient(90deg, var(--fun-pink), var(--fun-blue), var(--fun-green));
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+    }
+    
+    .fun-description-box {
+        background-color: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        border: 4px solid var(--fun-green);
+        position: relative;
+        box-shadow: 8px 8px 0 rgba(139, 211, 230, 0.3);
+        min-height: 200px;
+    }
+    
+    .fun-description-title {
+        color: var(--fun-purple);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        border-bottom: 3px dotted var(--fun-pink);
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+    }
+    
+    .fun-description-content {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        color: #555;
+        padding: 0 1rem;
+    }
+    
+    .fun-description-corners {
+        pointer-events: none;
+    }
+    
+    .fun-corner {
+        position: absolute;
+        font-size: 2rem;
+    }
+    
+    .fun-corner-tl { top: 10px; left: 10px; }
+    .fun-corner-tr { top: 10px; right: 10px; }
+    .fun-corner-bl { bottom: 10px; left: 10px; }
+    .fun-corner-br { bottom: 10px; right: 10px; }
+    
+    .fun-decoration-elements {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+    
+    .fun-star {
+        position: absolute;
+        font-size: 3rem;
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .fun-star-1 { top: -20px; right: 30px; animation-delay: 0s; }
+    .fun-star-2 { bottom: 40px; left: 20px; animation-delay: 0.5s; }
+    .fun-star-3 { top: 50%; right: -15px; animation-delay: 1s; }
+    .fun-star-4 { top: 20%; left: -15px; animation-delay: 1.5s; }
+
+    .btn-back {
+    background-color: var(--fun-purple);
+    color: white;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+    border: 2px solid var(--fun-pink);
+    box-shadow: 2px 2px 0 var(--fun-pink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: var(--fun-pink);
+    color: var(--fun-purple);
+    border-color: var(--fun-purple);
+    box-shadow: 2px 2px 0 var(--fun-purple);
+    transform: scale(1.05);
+}
+
+
+    
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(10deg); }
+        100% { transform: translateY(0) rotate(0deg); }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    @media (max-width: 768px) {
+        .fun-container {
+            padding: 0 15px;
+        }
+        
+        .fun-main-card {
+            margin: 1rem 0;
+            border-radius: 15px;
+        }
+        
+        .fun-level-title {
+            font-size: 1.8rem;
+        }
+        
+        .fun-card-body {
+            padding: 1.5rem;
+        }
+        
+        .fun-video-frame {
+            min-height: 300px;
+            border-width: 8px;
+        }
+        
+        .fun-video-player {
+            min-height: 300px;
+        }
+        
+        .fun-description-box {
+            padding: 1.5rem;
+        }
+        
+        .fun-description-title {
+            font-size: 1.5rem;
+        }
+        
+        .fun-description-content {
+            font-size: 1.1rem;
+        }
+        
+        .fun-corner {
+            font-size: 1.5rem;
+        }
+        
+        .fun-play-hint {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+{% endblock %}

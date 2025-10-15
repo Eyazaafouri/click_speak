@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+
+<div class="container kids-dashboard mt-4">
+    <h1 class="text-center mb-4 rainbow-text">📊 Statistiques des Avis 🌟</h1>
+
+    <div class="card shadow-lg kids-card">
+        <div class="card-header text-center py-3 kids-card-header">
+            <h3 class="mb-0">Répartition des Notes</h3>
+        </div>
+        <div class="card-body p-4">
+            {% if total_ratings > 0 %}
+                <div class="ratings-chart">
+                    {% for i in range(5) %}
+                        <div class="bar-container">
+                            <div class="bar" style="height: {{ percentages[i] * 2 }}px; background-color: {{ ['#ff6b6b', '#ffa502', '#f9ca24', '#6ab04c', '#54a0ff'][i] }};">
+                                <span class="bar-label">{{ counts[i] }}</span>
+                            </div>
+                            <div class="bar-text">{{ labels[i] }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-center text-muted">Aucun avis pour le moment.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-lg kids-action-btn"
+           aria-label="Retour au tableau de bord">
+           ⬅ Retour au Tableau de Bord
+        </a>
+    </div>
+</div>
+
+<style>
+    :root {
+        --rainbow-red: #ff6b6b;
+        --rainbow-orange: #ffa502;
+        --rainbow-yellow: #f9ca24;
+        --rainbow-green: #6ab04c;
+        --rainbow-blue: #54a0ff;
+        --rainbow-purple: #9b59b6;
+        --rainbow-pink: #fd79a8;
+    }
+
+    body {
+        background-color: #f0f8ff;
+        font-family: 'Comic Sans MS', 'Marker Felt', 'Chalkboard SE', cursive, sans-serif;
+    }
+
+    /* Rainbow text animation */
+    .rainbow-text {
+        background: linear-gradient(90deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple), var(--rainbow-pink));
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: rainbow 8s ease infinite;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes rainbow {
+        0% { background-position: 0% 50% }
+        50% { background-position: 100% 50% }
+        100% { background-position: 0% 50% }
+    }
+
+    /* Container styling */
+    .kids-dashboard {
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        border: 3px dashed #54a0ff;
+    }
+
+    /* Card styling */
+    .kids-card {
+        border-radius: 15px !important;
+        border: none;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .kids-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .kids-card-header {
+        background: linear-gradient(90deg, #74ebd5 0%, #ACB6E5 100%);
+        color: white !important;
+        border-bottom: 3px dotted white !important;
+        font-size: 1.2rem;
+    }
+
+    /* Button styling */
+    .kids-action-btn {
+        background: linear-gradient(45deg, var(--rainbow-pink), var(--rainbow-purple));
+        color: white !important;
+        border: none;
+        border-radius: 50px !important;
+        padding: 10px 20px !important;
+        font-size: 1.1rem !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+        border: 2px solid white !important;
+    }
+
+    .kids-action-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        color: white;
+    }
+
+    .kids-action-btn:active {
+        transform: scale(0.98);
+    }
+
+    .kids-action-btn::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.1);
+        transform: rotate(45deg);
+        transition: all 0.3s;
+    }
+
+    .kids-action-btn:hover::after {
+        left: 100%;
+        top: 100%;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .kids-action-btn {
+            font-size: 1rem !important;
+        }
+    }
+
+    /* Custom chart styling */
+    .ratings-chart {
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-end;
+        height: 300px;
+        position: relative;
+        margin: 20px 0;
+    }
+
+    .bar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 15%;
+    }
+
+    .bar {
+        width: 100%;
+        max-height: 200px;
+        position: relative;
+        border-radius: 5px 5px 0 0;
+        transition: height 0.5s ease;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .bar-label {
+        position: absolute;
+        top: -25px;
+        font-size: 1rem;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .bar-text {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #333;
+        text-align: center;
+    }
+</style>
+{% endblock %}

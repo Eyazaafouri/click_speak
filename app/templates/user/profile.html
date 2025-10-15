@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .kids-theme {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background-color: #fff5f7;
+    }
+
+    .kids-header {
+        color: #ff6b88;
+        text-shadow: 2px 2px 0px #ffd6e0;
+        font-weight: bold;
+    }
+
+    .kids-card {
+        border-radius: 20px;
+        border: 3px dashed #ff9eb5;
+        background-color: #fff;
+        box-shadow: 0 8px 16px rgba(255, 155, 180, 0.2);
+    }
+
+    .kids-btn {
+        background-color: #ff8fab;
+        border: none;
+        border-radius: 50px;
+        color: white;
+        padding: 12px 24px;
+        font-weight: bold;
+        transition: all 0.3s;
+    }
+
+    .kids-btn:hover {
+        background-color: #ff6b88;
+        transform: scale(1.05);
+    }
+
+    .kids-input {
+        border-radius: 15px;
+        border: 2px solid #ffd6e0;
+        padding: 12px 15px;
+    }
+
+    .kids-input:focus {
+        border-color: #ff8fab;
+        box-shadow: 0 0 0 0.25rem rgba(255, 143, 171, 0.25);
+    }
+
+    .kids-alert {
+        border-radius: 15px;
+        border: 2px solid;
+    }
+
+    .kids-label {
+        color: #ff6b88;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container kids-theme">
+    <!-- Messages Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    {% if message in ['Mot de passe modifié avec succès', 'Échec de la modification du mot de passe'] %}
+    <div class="alert alert-{{ 'success' if message == 'Mot de passe modifié avec succès' else 'danger' }} kids-alert alert-dismissible fade show"
+        role="alert">
+        <div class="alert-message">
+            <span style="font-size: 1.5em;">{{ '🎉' if message == 'Mot de passe modifié avec succès' else '⚠️' }}</span>
+            <span>{{ message }}</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <h2 class="kids-header text-center mb-4">🌟 Mon Profil Magique 🌟</h2>
+    <a href="{{ url_for('user.view_my_rating') }}" class="btn kids-btn" style="background-color: #ff8fab; margin-bottom: 20px;">
+    <i class="fas fa-star"></i> Voir/modifier mon avis
+</a>
+    <div class="kids-card p-4">
+
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('user.update_profile') }}">
+                <div class="form-group mb-4">
+                    <label for="name" class="kids-label">👤 Mon Super Nom</label>
+                    <input type="text" class="form-control kids-input" id="name" name="name" value="{{ user.name }}">
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="email" class="kids-label">✉️ Mon Email Secret</label>
+                    <input type="email" class="form-control kids-input" id="email" name="email"
+                        value="{{ user.email }}">
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="current_password" class="kids-label">🔑 Mot de passe actuel</label>
+                    <input type="password" class="form-control kids-input" id="current_password" name="current_password"
+                        placeholder="Pour changer ton mot de passe">
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="new_password" class="kids-label">✨ Nouveau mot de passe</label>
+                    <input type="password" class="form-control kids-input" id="new_password" name="new_password"
+                        placeholder="Choisis un mot de passe extra fort !">
+                </div>
+
+                <div class="text-center mt-5">
+                    <button type="submit" class="kids-btn btn-lg">
+                        <i class="fas fa-magic"></i> Mettre à jour ma magie !
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome pour les icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Animation -->
+<script>
+    document.querySelectorAll('.kids-input').forEach(input => {
+        input.addEventListener('focus', () => {
+            input.style.transform = 'scale(1.02)';
+        });
+        input.addEventListener('blur', () => {
+            input.style.transform = 'scale(1)';
+        });
+    });
+</script>
+{% endblock %}

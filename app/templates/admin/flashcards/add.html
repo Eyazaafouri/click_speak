@@ -1,0 +1,53 @@
+{% extends "/base.html" %}
+
+{% block content %}
+<div class="kids-theme-container" style="background-color: #f0f9ff; padding: 20px; border-radius: 15px; max-width: 600px; margin: 0 auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+    <h2 style="color: #ff6b6b; font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center; margin-bottom: 25px;">Ajouter une flashcard</h2>
+    
+    <form method="post" enctype="multipart/form-data" style="background-color: white; padding: 25px; border-radius: 12px; border: 3px dashed #a5d8ff;">
+        <div class="mb-3">
+            <label class="form-label" style="color: #4d96ff; font-weight: bold; font-size: 18px;">Image (requis)</label>
+            <input type="file" name="image" class="form-control" accept="image/*" required 
+                   style="border: 2px solid #4d96ff; border-radius: 8px; padding: 10px; background-color: #f8faff;">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label" style="color: #4d96ff; font-weight: bold; font-size: 18px;">Audio (requis)</label>
+            <input type="file" name="audio" class="form-control" accept="audio/*" required 
+                   style="border: 2px solid #4d96ff; border-radius: 8px; padding: 10px; background-color: #f8faff;">
+        </div>
+        
+        <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+            <button type="submit" class="btn btn-primary" 
+                    style="background-color: #ff9f1c; border: none; border-radius: 50px; padding: 12px 25px; font-size: 18px; font-weight: bold; color: white; cursor: pointer; transition: all 0.3s; flex: 1;">
+                Enregistrer
+            </button>
+            
+            <a href="{{ url_for('admin.list_flashcards', level_id=level._id) }}" class="btn btn-secondary" style="background-color: #ff6b6b; border: none; border-radius: 50px; padding: 12px 25px; font-size: 18px; font-weight: bold; color: white; text-align: center; text-decoration: none; cursor: pointer; transition: all 0.3s; flex: 1;">Annuler</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .kids-theme-container {
+        animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .form-control:focus {
+        border-color: #ff9f1c;
+        box-shadow: 0 0 0 0.25rem rgba(255, 159, 28, 0.25);
+    }
+    button:hover, a.btn:hover {
+        transform: scale(1.05);
+    }
+    button:hover {
+        background-color: #ffbf69 !important;
+    }
+    a.btn:hover {
+        background-color: #ff8e8e !important;
+    }
+</style>
+{% endblock %}

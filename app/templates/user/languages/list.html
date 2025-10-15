@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container kids-theme">
+    <h1 class="text-center mb-4">
+        <span class="rainbow-text">Choisis la langue que tu souhaites apprendre</span>
+    </h1>
+    
+    <div class="row">
+        {% for language in languages %}
+        <div class="col-md-3 mb-4">
+            <a href="{{ url_for('user.list_levels', language_id=language._id) }}" 
+               class="text-decoration-none" 
+               style="color: inherit;">
+               
+                <div class="card h-100 shadow-sm kids-card" style="max-width: 240px;">
+                    <div class="language-icon-container">
+                        {% if language.icon_filename %}
+                        <img src="{{ url_for('static', filename='uploads/language_icons/' + language.icon_filename) }}"
+                             class="language-icon-img"
+                             alt="{{ language.name }}">
+                        {% else %}
+                        <div class="language-icon-placeholder">🌐</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body text-center" style="padding: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem;">{{ language.name }}</h4>
+                        <p class="text-muted mb-2">{{ language.code|upper }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent text-center" style="padding: 0.75rem;">
+                        <a href="{{ url_for('user.list_levels', language_id=language._id) }}" 
+                           class="btn kids-btn py-1">
+                           👉 Commencer
+                        </a>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    /* Style des cartes */
+    .kids-card {
+        border-radius: 15px;
+        border: 2px dashed #ff85a2;
+        background-color: #fff9e6;
+        transition: transform 0.3s;
+        margin: 0 auto;
+    }
+    
+    .kids-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 10px 20px rgba(255, 155, 180, 0.2);
+    }
+    
+    /* Conteneur d'icône */
+    .language-icon-container {
+        width: 100%;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 13px 13px 0 0;
+    }
+    
+    /* Image de l'icône */
+    .language-icon-img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+    
+    /* Placeholder si pas d'image */
+    .language-icon-placeholder {
+        font-size: 3rem;
+        color: #a6e3ff;
+    }
+    
+    /* Boutons */
+    .kids-btn {
+        background-color: #8bd3ff;
+        border-radius: 20px;
+        color: white;
+        border: none;
+        display: inline-block;
+    }
+    
+    /* Texte arc-en-ciel */
+    .rainbow-text {
+        background: linear-gradient(to right, #ff6b6b, #ff8e6b, #ffb56b, #ffdf6b, #8bd3ff, #a6e3ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: rainbow 3s ease infinite;
+    }
+    
+    @keyframes rainbow {
+        0%, 100% { background-position: 0 0; }
+        50% { background-position: 100% 0; }
+    }
+    
+    /* Animation au survol */
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    
+    .language-icon-img:hover {
+        animation: bounce 0.5s ease infinite;
+    }
+</style>
+{% endblock %}

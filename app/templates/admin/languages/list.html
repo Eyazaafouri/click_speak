@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container kids-theme">
+    <h1 class="text-center mb-4">
+        <span class="rainbow-text">Liste des Langues </span>
+    </h1>
+    
+    <div class="text-end mb-3">
+        <a href="{{ url_for('admin.add_language') }}" class="btn kids-btn">
+            ➕ Ajouter une Langue
+        </a>
+    </div>
+    
+    <div class="row">
+        {% for language in languages %}
+        <div class="col-md-3 mb-4">
+            <!-- Ajout d'un lien autour de toute la carte -->
+            <a href="{{ url_for('admin.list_levels', language_id=language._id) }}" 
+               class="text-decoration-none" 
+               style="color: inherit;">
+               
+                <div class="card h-100 shadow-sm kids-card" style="max-width: 240px;">
+                    <div class="language-icon-container">
+                        {% if language.icon_filename %}
+                        <img src="{{ url_for('static', filename='uploads/language_icons/' + language.icon_filename) }}"
+                             class="language-icon-img"
+                             alt="{{ language.name }}">
+                        {% else %}
+                        <div class="language-icon-placeholder">🌐</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body text-center" style="padding: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem;">{{ language.name }}</h4>
+                        <p class="text-muted mb-2">{{ language.code|upper }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent" style="padding: 0.75rem;">
+                        <div class="d-flex justify-content-center gap-2">
+                            <!-- Modification des boutons pour éviter la propagation du clic -->
+                            <a href="{{ url_for('admin.edit_language', language_id=language._id) }}" 
+                               class="btn btn-sm kids-btn py-1"
+                               onclick="event.stopPropagation()">
+                               ✏️
+                            </a>
+                            <a href="{{ url_for('admin.delete_language', language_id=language._id) }}" 
+                               class="btn btn-sm kids-btn kids-btn-danger py-1"
+                               onclick="event.stopPropagation(); return confirm('Êtes-vous sûr ?')">
+                               🗑️
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    /* Style des cartes */
+    .kids-card {
+        border-radius: 15px;
+        border: 2px dashed #ff85a2;
+        background-color: #fff9e6;
+        transition: transform 0.3s;
+        margin: 0 auto;  /* Centrage des cartes */
+    }
+    
+    .kids-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    /* Conteneur d'icône */
+    .language-icon-container {
+        width: 100%;
+        height: 120px;  /* Hauteur fixe */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 13px 13px 0 0;
+    }
+    
+    /* Image de l'icône */
+    .language-icon-img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;  /* Conserve les proportions */
+    }
+    
+    /* Placeholder si pas d'image */
+    .language-icon-placeholder {
+        font-size: 3rem;
+        color: #a6e3ff;
+    }
+    
+    /* Boutons */
+    .kids-btn {
+        background-color: #8bd3ff;
+        border-radius: 20px;
+        color: white;
+        border: none;
+        min-width: 40px;  /* Largeur minimale pour les boutons */
+    }
+    
+    .kids-btn-danger {
+        background-color: #ff6b6b;
+    }
+    
+    /* Texte arc-en-ciel */
+    .rainbow-text {
+        background: linear-gradient(to right, #ff6b6b, #ff8e6b, #ffb56b, #ffdf6b, #8bd3ff, #a6e3ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: rainbow 3s ease infinite;
+    }
+    
+    @keyframes rainbow {
+        0%, 100% { background-position: 0 0; }
+        50% { background-position: 100% 0; }
+    }
+</style>
+{% endblock %}

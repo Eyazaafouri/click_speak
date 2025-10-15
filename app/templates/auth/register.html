@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* General Styles */
+    body {
+        background: radial-gradient(circle at top left, #e6f0fa 30%, #ffe6ee 70%);
+        overflow-x: hidden;
+        font-family: 'Bubblegum Sans', cursive, sans-serif;
+        margin: 0;
+        position: relative;
+    }
+
+    /* Animated Alphabet Background */
+    .alphabet-elements {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .alphabet-element {
+        position: absolute;
+        font-weight: bold;
+        font-size: 2.5rem;
+        opacity: 0.25;
+        animation-iteration-count: infinite;
+        animation-timing-function: ease-in-out;
+        user-select: none;
+        text-shadow: 0 0 8px rgba(77, 171, 247, 0.5);
+    }
+
+    /* Letter, Word, and Symbol Styles */
+    .letter {
+        color: #4dabf7;
+        animation: floatBounce 14s infinite;
+        font-size: 3rem;
+    }
+
+    .word {
+        color: #ff758f;
+        animation: floatWave 10s infinite;
+        font-size: 2rem;
+    }
+
+    .symbol {
+        color: #4dabf7;
+        font-size: 2.8rem;
+        animation: spinSparkle 8s infinite;
+    }
+
+    /* Animated Star Particles */
+    .star-particle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 117, 143, 0.3));
+        border-radius: 50%;
+        animation: twinkle 5s infinite;
+        opacity: 0.3;
+    }
+
+    /* Animations */
+    @keyframes floatBounce {
+        0%, 100% { transform: translateY(0) scale(1); opacity: 0.25; }
+        50% { transform: translateY(-60px) scale(1.3); opacity: 0.5; }
+    }
+
+    @keyframes floatWave {
+        0%, 100% { transform: translateX(0) rotate(0deg); }
+        50% { transform: translateX(120px) rotate(15deg); }
+    }
+
+    @keyframes spinSparkle {
+        0% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(180deg) scale(1.2); opacity: 0.6; }
+        100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes twinkle {
+        0%, 100% { transform: scale(1); opacity: 0.3; }
+        50% { transform: scale(1.5); opacity: 0.7; }
+    }
+
+    /* Register Form Styles */
+    .language-register {
+        background: rgba(255, 255, 255, 0.85) !important;
+        border-radius: 20px;
+        padding: 30px !important;
+        box-shadow: none !important;
+        max-width: 500px;
+        margin: 60px auto;
+        backdrop-filter: blur(4px);
+        text-align: center;
+        position: relative;
+        border: 3px dashed #4dabf7;
+    }
+
+    .language-register-header {
+        color: #ff758f;
+        font-size: 2.5rem;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.15);
+        margin-bottom: 35px;
+        animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+    }
+
+    .language-register-input {
+        border-radius: 25px !important;
+        border: 2px solid #ff758f !important;
+        padding: 16px !important;
+        margin-bottom: 30px !important;
+        font-size: 20px;
+        background: rgba(255, 255, 255, 0.92);
+        transition: all 0.3s ease;
+    }
+
+    .language-register-input:focus {
+        border-color: #4dabf7 !important;
+        box-shadow: 0 0 10px rgba(77, 171, 247, 0.4) !important;
+        outline: none;
+    }
+
+    .language-register-btn {
+        background: #4dabf7;
+        border: none !important;
+        border-radius: 25px !important;
+        padding: 16px !important;
+        font-size: 22px !important;
+        font-weight: bold;
+        color: white !important;
+        width: 100%;
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 12px rgba(255, 117, 143, 0.5);
+    }
+
+    .language-register-btn:hover {
+        background: #ff758f;
+        transform: translateY(-4px) scale(1.06);
+        box-shadow: 0 8px 18px rgba(77, 171, 247, 0.6);
+    }
+
+    .language-register-link {
+        color: #ff758f;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 18px;
+        transition: color 0.2s;
+    }
+
+    .language-register-link:hover {
+        color: #4dabf7;
+        text-decoration: underline;
+    }
+
+    /* Input icons */
+    .input-icon {
+        position: relative;
+    }
+    .input-icon i {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ff758f;
+        z-index: 2;
+    }
+    .input-icon input {
+        padding-left: 50px !important;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 576px) {
+        .language-register {
+            padding: 30px;
+            margin: 30px;
+        }
+        .language-register-header {
+            font-size: 2rem;
+        }
+        .language-register-input {
+            font-size: 18px;
+        }
+        .language-register-btn {
+            font-size: 20px;
+        }
+        .alphabet-element {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<!-- Animated Alphabet and Stars Background -->
+<div class="alphabet-elements">
+    <!-- Letters from Various Alphabets -->
+    <div class="alphabet-element letter" style="top: 10%; left: 5%; animation-delay: 0s;">A</div>
+    <div class="alphabet-element letter" style="top: 15%; left: 20%; animation-delay: 1.5s;">α</div>
+    <div class="alphabet-element letter" style="top: 20%; left: 35%; animation-delay: 3s;">B</div>
+    <div class="alphabet-element letter" style="top: 25%; left: 50%; animation-delay: 4.5s;">C</div>
+    <div class="alphabet-element letter" style="top: 30%; left: 65%; animation-delay: 6s;">D</div>
+    <div class="alphabet-element letter" style="top: 35%; left: 80%; animation-delay: 5s;">E</div>
+    <div class="alphabet-element word" style="top: 50%; left: 90%; animation-delay: 6.5s;">ABC</div>
+    <div class="alphabet-element letter" style="top: 70%; left: 75%; animation-delay: 7s;">F</div>
+    <div class="alphabet-element letter" style="top: 75%; left: 90%; animation-delay: 8s;">G</div>
+    <div class="alphabet-element letter" style="top: 60%; left: 60%; animation-delay: 8.s;">H</div>
+    <div class="alphabet-element word" style="top: 80%; left: 80%; animation-delay: 9s;">XYZ</div>
+    <!-- Words in Different Languages -->
+    <div class="alphabet-element word" style="top: 40%; left: 10%; animation-delay: 1s;">Hello</div>
+    <div class="alphabet-element word" style="top: 45%; left: 25%; animation-delay: 2s;">Bonjour</div>
+    <div class="alphabet-element word" style="top: 50%; left: 40%; animation-delay: 3s;">Hola</div>
+    <div class="alphabet-element word" style="top: 80%; left: 15%; animation-delay: 0s;">1</div>
+    <div class="alphabet-element word" style="top: 85%; left: 30%; animation-delay: 1s;">2</div>
+    <div class="alphabet-element word" style="top: 90%; left: 45%; animation-delay: 2s;">3</div>
+
+    <!-- Linguistic Symbols -->
+    <div class="alphabet-element symbol" style="top: 60%; left: 15%; animation-delay: 0s;">¿</div>
+    <div class="alphabet-element symbol" style="top: 65%; left: 30%; animation-delay: 1s;">!</div>
+    <div class="alphabet-element symbol" style="top: 70%; left: 45%; animation-delay: 2s;">?</div>
+
+    <!-- Star Particles -->
+    <div class="star-particle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+    <div class="star-particle" style="top: 30%; left: 30%; animation-delay: 1s;"></div>
+    <div class="star-particle" style="top: 50%; left: 50%; animation-delay: 2s;"></div>
+    <div class="star-particle" style="top: 70%; left: 70%; animation-delay: 3s;"></div>
+    <div class="star-particle" style="top: 80%; left: 20%; animation-delay: 4s;"></div>
+</div>
+
+<!-- Register Form -->
+<div class="container py-5">
+    <div class="language-register">
+        <h2 class="language-register-header">
+            <i class="fas fa-child me-2"></i>Deviens un pro des lettres !
+        </h2>
+        <form method="POST" action="{{ url_for('auth.register') }}">
+            <div class="mb-3 input-icon">
+                <i class="fas fa-user"></i>
+                <input type="text" class="form-control language-register-input" name="name" placeholder="Ton nom et prénom" required>
+            </div>
+            
+            <div class="mb-3 input-icon">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="form-control language-register-input" name="email" placeholder="Email de tes parents" required>
+            </div>
+            
+            <div class="mb-3 input-icon">
+                <i class="fas fa-lock"></i>
+                <input type="password" class="form-control language-register-input" name="password" placeholder="Crée un mot de passe magique" required id="password-field">
+                <i class="fas fa-eye password-toggle" id="toggle-password" style="right: 20px; left: auto; cursor: pointer;"></i>
+            </div>
+            
+            <button type="submit" class="btn language-register-btn">
+                <i class="fas fa-rocket me-2"></i>Commencer l'aventure !
+            </button>
+            
+            <div class="text-center mt-4">
+                <a href="{{ url_for('auth.login') }}" class="language-register-link">
+                    <i class="fas fa-sign-in-alt me-1"></i>Déjà un compte ? Connecte-toi !
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JavaScript for Password Toggle -->
+<script>
+    document.getElementById('toggle-password').addEventListener('click', function() {
+        const passwordField = document.getElementById('password-field');
+        const icon = this;
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            passwordField.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    });
+</script>
+
+<!-- Font Awesome for Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<!-- Google Fonts for Bubblegum Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('user.list_languages') }}">Mon Apprentissage</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('user.list_languages') }}">
+                        <i class="fas fa-language"></i> Langues
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('user.profile') }}">
+                        <i class="fas fa-user"></i> Profil
+                    </a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('translation.index') }}">
+                        <i class="fas fa-exchange-alt"></i> ↔ Traduction
+                    </a>
+                </li>
+             
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('games.select_language') }}">
+                        🎮 Quiz
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('auth.logout') }}">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Section principale avec redirection -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5><i class="fas fa-redo me-2"></i>Redirection en cours</h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="spinner-border text-primary mb-3" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                    <p>Vous serez redirigé vers vos langues d'apprentissage...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section de traduction rapide -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5><i class="fas fa-exchange-alt me-2"></i>Traduction Rapide</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Traduisez instantanément du texte ou de la voix entre plusieurs langues :</p>
+                    <ul class="mb-3">
+                        <li>Texte vers texte</li>
+                        <li>Voix vers texte</li>
+                        <li>Lecture audio des résultats</li>
+                    </ul>
+                    <a href="{{ url_for('translation.index') }}" class="btn btn-primary w-100">
+                        <i class="fas fa-comments me-2"></i>Ouvrir le traducteur
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script>
+    // Redirection automatique après 3 secondes (plus long pour permettre à l'utilisateur de voir les options)
+    setTimeout(function() {
+        window.location.href = "{{ url_for('user.list_languages') }}";
+    }, 3000);
+</script>
+{% endblock %}

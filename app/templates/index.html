@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Speak- Apprentissage de Langue </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-text">Click Speak</span>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#home" class="active">Accueil</a></li>
+                    <li><a href="#services">Activités</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#pricing">Tarifs</a></li>
+                    <li><a href="{{ url_for('auth.login') }}" class="btn-login">Se Connecter</a></li>
+                   
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Apprendre les langues en s'amusant!</h1>
+                <p>Découvrez notre application ludique spécialement conçue pour les enfants. Apprentissage interactif
+                    avec des jeux, des chansons et des défis amusants!</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Commencer</a>
+                    <a href="#" class="btn btn-secondary">Voir la démo</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/hero-image.png') }}" alt="Kids learning languages">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Jeux Éducatifs</h3>
+                    <p>Apprenez grâce à des jeux interactifs et captivants spécialement conçus pour les enfants.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3>Prononciation</h3>
+                    <p>Technologie de reconnaissance vocale pour améliorer la prononciation en s'amusant.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Histoires Animées</h3>
+                    <p>Des histoires interactives pour apprendre du vocabulaire dans un contexte amusant.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='images/kids-divider.jpg') }}" alt="About Chain App Dev">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title">À Propos de Nous</h2>
+                <p>Chain App Dev est une équipe passionnée par l'éducation et la technologie. Nous créons des
+                    applications d'apprentissage qui rendent l'éducation amusante et accessible pour tous les enfants.
+                </p>
+                <p>Notre application d'apprentissage de langue utilise des méthodes pédagogiques éprouvées combinées à
+                    des technologies innovantes pour offrir une expérience d'apprentissage unique.</p>
+                <a href="#" class="btn">En savoir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Nos Tarifs</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Essai Gratuit</h3>
+                    <div class="price">0€<span>/mois</span></div>
+                    <ul>
+                        <li>Accès limité aux leçons</li>
+                        <li>3 jeux éducatifs</li>
+                        <li>Support de base</li>
+                    </ul>
+                    <a href="#" class="btn">Essayer</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">Populaire</div>
+                    <h3>Premium</h3>
+                    <div class="price">9.99€<span>/mois</span></div>
+                    <ul>
+                        <li>Accès complet à toutes les leçons</li>
+                        <li>50+ jeux éducatifs</li>
+                        <li>Suivi des progrès</li>
+                        <li>Support premium</li>
+                    </ul>
+                    <a href="#" class="btn">S'abonner</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Famille</h3>
+                    <div class="price">24.99€<span>/mois</span></div>
+                    <ul>
+                        <li>Jusqu'à 4 enfants</li>
+                        <li>Accès complet à toutes les leçons</li>
+                        <li>Jeux illimités</li>
+                        <li>Suivi des progrès</li>
+                    </ul>
+                    <a href="#" class="btn">S'abonner</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Nouvelle Section: Fonctionnalités -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Des Fonctionnalités Magiques!</h2>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <img src="{{ url_for('static', filename='images/voice-recognition.png') }}"
+                            alt="Reconnaissance vocale">
+                    </div>
+                    <h3>Reconnaissance Vocale</h3>
+                    <p>Notre technologie écoute et corrige la prononciation de votre enfant avec bienveillance.</p>
+                    <div class="feature-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <!-- Plus de cartes de fonctionnalités... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nouvelle Section: Témoignages -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Ce que disent les parents</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="{{ url_for('static', filename='images/avatars/parent1.jpg') }}" alt="Parent Marie">
+                        <div class="rating">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <p>"Mon fils a appris l'anglais sans même s'en rendre compte! Il pense juste qu'il joue."</p>
+                    <h4>Marie, maman de Lucas</h4>
+                </div>
+                <!-- Plus de témoignages... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Nouvelle Section: App Screenshots -->
+    <section class="app-screens">
+        <div class="container">
+            <h2 class="section-title">Découvrez l'application</h2>
+            <div class="screen-slider">
+                <img src="{{ url_for('static', filename='images/screens/screen1.png') }}" alt="Capture d'écran 1">
+                <img src="{{ url_for('static', filename='images/screens/screen2.png') }}" alt="Capture d'écran 2">
+                <img src="{{ url_for('static', filename='images/screens/screen3.png') }}" alt="Capture d'écran 3">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Chain App Dev Logo">
+                    <span>Chain App Dev</span>
+                </div>
+                <div class="footer-links">
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">À Propos</a></li>
+                        <li><a href="#pricing">Tarifs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contactez-nous</h4>
+                    <p>contact@chainappdev.com</p>
+                    <p>+33 1 23 45 67 89</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Chain App Dev. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
